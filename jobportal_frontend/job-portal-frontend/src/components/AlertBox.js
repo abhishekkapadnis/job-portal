@@ -3,7 +3,7 @@ import React from 'react';
 const AlertBox = ({ message, type, onClose }) => {
   if (!message) return null;
 
-  // Professional colors based on your theme
+  
   const bgColor = type === 'success' ? '#e7f4ec' : type === 'error' ? '#ffebee' : '#fff3e0';
   const textColor = type === 'success' ? '#057642' : type === 'error' ? '#b71c1c' : '#e65100';
   const borderColor = type === 'success' ? '#057642' : type === 'error' ? '#b71c1c' : '#e65100';

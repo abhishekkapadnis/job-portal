@@ -5,10 +5,8 @@ import JobSeeker from './components/JobSeeker';
 import AlertBox from './components/AlertBox';
 import Login from './components/Login';
 import Register from './components/Register';
-import LandingPage from './components/LandingPage'; // Import the new Landing Page
+import LandingPage from './components/LandingPage'; 
 import './App.css';
-
-// --- AXIOS INTERCEPTOR ---
 axios.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -37,7 +35,7 @@ function App() {
     return savedUser ? JSON.parse(savedUser) : null;
   });
 
-  // NEW: State to manage the cover page view
+ 
   const [view, setView] = useState('LANDING'); 
   const [jobs, setJobs] = useState([]);
   const [applications, setApplications] = useState([]);
@@ -125,11 +123,9 @@ function App() {
     setUser(null);
     setApplications([]);
     setJobs([]);
-    setView('LANDING'); // Return to cover page on logout
-    triggerAlert("Logged out successfully", "success");
+    setView('LANDING'); 
+        triggerAlert("Logged out successfully", "success");
   };
-
-  // --- AUTHENTICATION & COVER PAGE LOGIC ---
   if (!user) {
     if (view === 'LANDING') {
       return (
@@ -158,7 +154,6 @@ function App() {
     );
   }
 
-  // --- MAIN APP CONTENT ---
   return (
     <div className="App">
       {alert && <AlertBox message={alert.message} type={alert.type} onClose={() => setAlert(null)} />}

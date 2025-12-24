@@ -7,7 +7,7 @@
   overflow-x: hidden;
 }
 
-/* Navigation */
+
 .landing-nav {
   display: flex;
   justify-content: space-between;
@@ -46,7 +46,7 @@
   transition: 0.2s;
 }
 
-/* Hero Section */
+
 .hero-section {
   display: flex;
   justify-content: space-between;
@@ -85,7 +85,7 @@ p {
   margin-bottom: 40px;
 }
 
-/* Call to Action */
+
 .cta-primary {
   background: #0073b1;
   color: white;
@@ -111,7 +111,7 @@ p {
   color: #94a3b8;
 }
 
-/* Floating Visuals */
+
 .hero-visual {
   flex: 1;
   position: relative;

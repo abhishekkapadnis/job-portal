@@ -2,7 +2,7 @@ import React from 'react';
 
 const JobList = ({ jobs, user, applications, onApply }) => {
   
-  // Helper to find status of application for current user
+  
   const getApplicationStatus = (jobId) => {
     const userApp = applications?.find(app => 
       (app.job?.id === jobId || app.jobId === jobId) && 

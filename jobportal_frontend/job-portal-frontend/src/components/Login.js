@@ -12,23 +12,22 @@ const Login = ({ onLogin, onSwitch, triggerAlert }) => {
     setLoading(true);
     
     try {
-      // 1. POST to backend
+      
       const res = await axios.post("http://localhost:8081/api/users/login", { 
         email: email.trim().toLowerCase(), 
         password 
       });
 
-      // 2. DATA EXTRACTION
-      // We look for the user object and the JWT token
+      
       const userData = res.data.user || res.data;
       const token = res.data.token; 
 
-      // 3. VALIDATION: Ensure role exists to prevent 403s later
+      
       if (!userData.role) {
         console.warn("User role is missing from response!");
       }
 
-      // 4. PERSISTENCE: Clear old data first, then set new
+      
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       
@@ -37,8 +36,7 @@ const Login = ({ onLogin, onSwitch, triggerAlert }) => {
         localStorage.setItem('token', token);
       }
 
-      // 5. UPDATE APP STATE
-      // This triggers App.js to reload and the Axios Interceptor to use the new token
+      
       onLogin(userData);
       
       triggerAlert(`Welcome back, ${userData.name}!`, "success");

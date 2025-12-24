@@ -34,7 +34,7 @@ public class WebSecurityConfig {
             }))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/**").permitAll() // This fixes the 403 Forbidden
+                .requestMatchers("/api/**").permitAll() 
                 .anyRequest().authenticated()
             );
         return http.build();

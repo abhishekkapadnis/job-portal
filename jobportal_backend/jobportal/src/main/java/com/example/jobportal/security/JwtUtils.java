@@ -11,7 +11,7 @@ import io.jsonwebtoken.security.Keys;
 @Component
 public class JwtUtils {
     private String jwtSecret = "yourSecretKeyGeneratedByAHighEntropyRandomString123456789";
-    private int jwtExpirationMs = 86400000; // 24 hours
+    private int jwtExpirationMs = 86400000;
 
     public String generateToken(String username) {
         return Jwts.builder()

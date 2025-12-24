@@ -7,7 +7,7 @@ const AdminPanel = ({ applications, refreshData, onUpdateStatus, userName }) => 
     const [feedback, setFeedback] = useState({});
     const [filterStatus, setFilterStatus] = useState('ALL');
     
-    // Updated state to match your Java Entity requirements
+    
     const [form, setForm] = useState({ 
         title: '', 
         companyName: '', 
@@ -15,12 +15,12 @@ const AdminPanel = ({ applications, refreshData, onUpdateStatus, userName }) => 
         skills: '', 
         salary: '', 
         minMatch: 50,
-        description: '' // Added to match @Column(columnDefinition = "TEXT")
+        description: '' 
     });
 
     const API_BASE = "http://localhost:8081/api";
 
-    // Filter applications by Admin's name AND the selected status
+    
     const myApplications = applications.filter(app => {
         const isMine = app.job?.postedBy === userName;
         const statusMatch = filterStatus === 'ALL' || app.status === filterStatus;
@@ -42,7 +42,7 @@ const AdminPanel = ({ applications, refreshData, onUpdateStatus, userName }) => 
     const postJob = async (e) => {
         e.preventDefault();
         try {
-            // Mapping React state to Java Job Entity fields exactly
+            
             const jobData = { 
                 ...form, 
                 postedBy: userName,
@@ -51,7 +51,7 @@ const AdminPanel = ({ applications, refreshData, onUpdateStatus, userName }) => 
             await axios.post(`${API_BASE}/jobs`, jobData);
             setForm({ title: '', companyName: '', location: '', skills: '', salary: '', minMatch: 50, description: '' });
             fetchJobs();
-            refreshData(); // Triggers the loadData in App.js
+            refreshData(); 
             alert("Job Posted Successfully!");
         } catch (e) { 
             console.error("Post failed", e); 
@@ -90,7 +90,7 @@ const AdminPanel = ({ applications, refreshData, onUpdateStatus, userName }) => 
 
     return (
         <div className="admin-grid">
-            {/* CANDIDATE RANKING TABLE */}
+            
             <div className="card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
                     <h2 style={{ fontSize: '1.2rem' }}>Candidate Ranking</h2>
@@ -192,7 +192,7 @@ const AdminPanel = ({ applications, refreshData, onUpdateStatus, userName }) => 
                 </table>
             </div>
 
-            {/* SIDEBAR: FULL POSTING FORM */}
+            
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <div className="card">
                     <h2 style={{ fontSize: '1.1rem', marginBottom: '15px' }}>Post New Job</h2>

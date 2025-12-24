@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 const JobSeeker = ({ jobs = [], applications = [], onApply, userName }) => {
     const [searchTerm, setSearchTerm] = useState('');
     
-    // --- PROFILE STATES (Sync with LocalStorage) ---
+    
     const [mySkills, setMySkills] = useState(() => {
         const saved = localStorage.getItem(`skills_${userName}`);
         return saved ? JSON.parse(saved) : [];
@@ -20,14 +20,14 @@ const JobSeeker = ({ jobs = [], applications = [], onApply, userName }) => {
     const [skillInput, setSkillInput] = useState('');
     const [isEditingProfile, setIsEditingProfile] = useState(false);
 
-    // --- MODAL STATES ---
+    
     const [showModal, setShowModal] = useState(false);
     const [selectedJob, setSelectedJob] = useState(null);
     const [resumeData, setResumeData] = useState({ education: '', experience: '' });
 
     
 
-    // Persistence Effect
+    
     useEffect(() => {
         localStorage.setItem(`skills_${userName}`, JSON.stringify(mySkills));
         localStorage.setItem(`edu_${userName}`, myEducation);
@@ -59,8 +59,7 @@ const JobSeeker = ({ jobs = [], applications = [], onApply, userName }) => {
         setShowModal(false);
     };
 
-    // --- SAFE FILTERING LOGIC ---
-    // Added fallbacks for company_name (snake_case) or companyName (camelCase)
+    
     const filteredJobs = jobs.filter(j => {
         const title = (j.title || "").toLowerCase();
         const company = (j.companyName || j.company_name || "").toLowerCase();
@@ -72,7 +71,7 @@ const JobSeeker = ({ jobs = [], applications = [], onApply, userName }) => {
         <div className="container">
             <div className="admin-grid" style={{ gridTemplateColumns: '300px 1fr', gap: '20px' }}>
                 
-                {/* LEFT SIDEBAR: PROFILE */}
+                
                 <aside>
                     <div className="card profile-card" style={{ padding: '0', overflow: 'hidden', marginBottom: '20px' }}>
                         <div style={{ height: '60px', backgroundColor: '#0073b1' }}></div>
@@ -147,7 +146,7 @@ const JobSeeker = ({ jobs = [], applications = [], onApply, userName }) => {
                     </div>
                 </aside>
 
-                {/* MAIN FEED: JOBS */}
+                
                 <main>
                     <div className="card" style={{ marginBottom: '15px', padding: '12px 20px' }}>
                         <input 
@@ -216,7 +215,7 @@ const JobSeeker = ({ jobs = [], applications = [], onApply, userName }) => {
                 </main>
             </div>
 
-            {/* APPLICATION MODAL */}
+            
             {showModal && (
                 <div className="modal-overlay" style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', zIndex: 1000 }}>
                     <div className="card modal-content" style={{ maxWidth: '500px', margin: 'auto', padding: '30px' }}>

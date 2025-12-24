@@ -12,28 +12,27 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // React must send the key "name"
+   
     @NotBlank(message = "Name is required")
     private String name;
 
-    // React must send the key "email"
+    
     @Column(unique = true, nullable = false)
     @Email(message = "Enter a valid email")
     @NotBlank(message = "Email is required")
     private String email;
 
-    // React must send the key "password"
+   
     @NotBlank(message = "Password is required")
     private String password;
 
-    // React must send the key "role" (ADMIN or JOB_SEEKER)
     @NotBlank(message = "Role is required")
     private String role; 
 
-    // REQUIRED: Default constructor for Hibernate
+    
     public User() {}
 
-    // Constructor with fields (Optional but helpful)
+    
     public User(String name, String email, String password, String role) {
         this.name = name;
         this.email = email;
@@ -41,7 +40,7 @@ public class User {
         this.role = role;
     }
 
-    // --- GETTERS AND SETTERS (Do not change these names) ---
+    
     
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

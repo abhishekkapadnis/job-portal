@@ -9,7 +9,7 @@ const Register = ({ onSwitch, triggerAlert }) => {
     role: 'JOB_SEEKER' 
   });
   
-  // State for password visibility toggle
+  
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -22,7 +22,7 @@ const Register = ({ onSwitch, triggerAlert }) => {
     setLoading(true);
 
     try {
-      // Points to /api/users/register as defined in your WebSecurityConfig permitAll()
+      
       await axios.post("http://localhost:8081/api/users/register", {
         name: formData.name,
         email: formData.email.trim().toLowerCase(),
@@ -49,7 +49,7 @@ const Register = ({ onSwitch, triggerAlert }) => {
         </div>
 
         <form onSubmit={handleSubmit}>
-          {/* Full Name Field */}
+          
           <div className="form-group" style={{ marginBottom: '1.2rem' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>Full Name</label>
             <input
@@ -63,7 +63,7 @@ const Register = ({ onSwitch, triggerAlert }) => {
             />
           </div>
 
-          {/* Email Field */}
+          
           <div className="form-group" style={{ marginBottom: '1.2rem' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>Email Address</label>
             <input
@@ -77,7 +77,7 @@ const Register = ({ onSwitch, triggerAlert }) => {
             />
           </div>
 
-          {/* Password Field with Show/Hide Toggle */}
+          
           <div className="form-group" style={{ marginBottom: '1.2rem' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>Password (6+ characters)</label>
             <div style={{ position: 'relative' }}>
@@ -111,7 +111,7 @@ const Register = ({ onSwitch, triggerAlert }) => {
             </div>
           </div>
 
-          {/* Role Selection */}
+          
           <div className="form-group" style={{ marginBottom: '1.5rem' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>I am a:</label>
             <select

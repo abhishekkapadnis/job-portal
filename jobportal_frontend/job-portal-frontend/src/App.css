@@ -1,4 +1,4 @@
-/* --- THEME & RESET --- */
+
 :root {
   --primary: #0a66c2;
   --primary-hover: #004182;
@@ -21,7 +21,7 @@ body {
   line-height: 1.5;
 }
 
-/* --- PROFESSIONAL HEADER (UPPER PART) --- */
+
 .header-bar {
   background: var(--white);
   border-bottom: 1px solid var(--border);
@@ -93,7 +93,7 @@ body {
   border-color: #999; 
 }
 
-/* --- COMPACT CONTENT LAYOUT (LOWER PART) --- */
+
 .container { 
   max-width: 1128px; 
   margin: 0 auto; 
@@ -113,7 +113,7 @@ body {
   border: 1px solid var(--border); 
 }
 
-/* --- COMPACT TABLES (RESTORED STYLE) --- */
+
 .admin-table { 
   width: 100%; 
   border-collapse: collapse; 
@@ -183,7 +183,7 @@ body {
 .status-badge.rejected { background: #fee2e2; color: var(--danger); }
 .status-badge.pending { background: #fff3e0; color: #e65100; }
 
-/* --- JOB SEEKER COMPACT CARDS --- */
+
 .job-card {
   background: white;
   padding: 15px;
@@ -197,7 +197,7 @@ body {
   border-left-color: var(--success);
 }
 
-/* --- COMPACT FORMS --- */
+
 .form-group { margin-bottom: 15px; }
 .form-group label { 
   display: block; 
@@ -225,7 +225,7 @@ input {
   cursor: pointer; 
 }
 
-/* --- ADDED: MANAGE JOBS LIST STYLES (MATCHING YOUR THEME) --- */
+
 .manage-job-item {
   display: flex;
   justify-content: space-between;
@@ -252,10 +252,10 @@ input {
 .btn-delete-small:hover {
   background: #fecaca;
 }
-/* --- RESPONSIVE FIX --- */
+
 @media (max-width: 992px) {
   .admin-grid {
-    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    grid-template-columns: 1fr; 
   }
 }
 .profile-avatar {
@@ -362,7 +362,7 @@ input {
 
 .btn-approve { background-color: #22c55e; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
 .btn-reject { background-color: #f43f5e; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
-/* Skill Pill Base Style */
+
 .skill-pill {
     padding: 3px 8px;
     border-radius: 12px;
@@ -373,7 +373,7 @@ input {
     transition: all 0.3s ease;
 }
 
-/* Matched Skill - Glowing Green */
+
 .skill-pill.match {
     background-color: #e6f4ea;
     color: #1e7e34;
@@ -381,7 +381,7 @@ input {
     box-shadow: 0 0 5px rgba(52, 168, 83, 0.2);
 }
 
-/* Status Badges */
+
 .status-badge {
     padding: 4px 10px;
     border-radius: 4px;
@@ -394,7 +394,7 @@ input {
 .status-badge.rejected { background: #fce8e6; color: #d93025; border: 1px solid #d93025; cursor: pointer; }
 .status-badge.pending { background: #fff4e5; color: #664d03; border: 1px solid #664d03; }
 .auth-page-wrapper {
-  background-color: #f3f2ef; /* LinkedIn-style light gray background */
+  background-color: #f3f2ef; 
   font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
 }
 

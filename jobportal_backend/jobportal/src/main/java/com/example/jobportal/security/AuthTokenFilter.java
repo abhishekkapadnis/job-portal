@@ -25,7 +25,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             String jwt = headerAuth.substring(7);
             if (jwtUtils.validateJwtToken(jwt)) {
                 String username = jwtUtils.getUserNameFromJwtToken(jwt);
-                // Set authentication in context
+             
                 UsernamePasswordAuthenticationToken authentication = 
                     new UsernamePasswordAuthenticationToken(username, null, new ArrayList<>());
                 SecurityContextHolder.getContext().setAuthentication(authentication);
