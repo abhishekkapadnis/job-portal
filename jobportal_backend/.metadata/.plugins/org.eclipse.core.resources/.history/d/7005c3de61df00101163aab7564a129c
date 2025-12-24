@@ -1,0 +1,59 @@
+package com.example.jobportal.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@Entity
+@Table(name = "applications")
+public class Application {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "job_id")
+    @JsonIgnoreProperties({"applications", "employer"})
+    private Job job;
+
+    @ManyToOne
+    @JoinColumn(name = "job_seeker_id")
+    @JsonIgnoreProperties("applications")
+    private User jobSeeker;
+
+    // NEW: Stores the skills the user had when they applied
+    @Column(columnDefinition = "TEXT")
+    private String seekerSkills;
+
+    private String status = "PENDING"; 
+
+    private LocalDateTime appliedAt = LocalDateTime.now();
+
+    // GETTERS AND SETTERS FOR SKILLS
+    public String getSeekerSkills() {
+        return seekerSkills;
+    }
+
+    public void setSeekerSkills(String seekerSkills) {
+        this.seekerSkills = seekerSkills;
+    }
+
+    // STATUS METHODS
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    // BASIC GETTERS/SETTERS
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public Job getJob() { return job; }
+    public void setJob(Job job) { this.job = job; }
+    public User getJobSeeker() { return jobSeeker; }
+    public void setJobSeeker(User jobSeeker) { this.jobSeeker = jobSeeker; }
+    public LocalDateTime getAppliedAt() { return appliedAt; }
+    public void setAppliedAt(LocalDateTime appliedAt) { this.appliedAt = appliedAt; }
+}

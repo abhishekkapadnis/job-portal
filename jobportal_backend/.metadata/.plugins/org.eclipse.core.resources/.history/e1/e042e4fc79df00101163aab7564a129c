@@ -1,0 +1,75 @@
+package com.example.jobportal.controller;
+
+import com.example.jobportal.entity.User;
+import com.example.jobportal.service.UserService;
+import com.example.jobportal.security.JwtUtil;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/users")
+@CrossOrigin(origins = "*") 
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    /**
+     * REGISTER: Create a new user account.
+     * Note: Your UserService should use BCryptPasswordEncoder to hash 
+     * the password before saving it to the database.
+     */
+    @PostMapping("/register")
+    public ResponseEntity<?> registerUser(@Valid @RequestBody User user) {
+        try {
+            User savedUser = userService.saveUser(user);
+            // Hide the hashed password from the response for security
+            savedUser.setPassword(null); 
+            return ResponseEntity.ok(savedUser);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    /**
+     * LOGIN: Verify credentials and return a JWT Token.
+     */
+    @PostMapping("/login")
+    public ResponseEntity<?> loginUser(@RequestBody Map<String, String> loginRequest) {
+        String email = loginRequest.get("email");
+        String password = loginRequest.get("password");
+
+        User authenticatedUser = userService.login(email, password);
+        
+        if (authenticatedUser != null) {
+            // Generate token using the email (which acts as the username)
+            // If your JwtUtil supports roles, ensure the method signature matches
+            String token = jwtUtil.generateToken(authenticatedUser.getEmail());
+            
+            Map<String, Object> response = new HashMap<>();
+            // Hide password before sending user object to frontend
+            authenticatedUser.setPassword(null); 
+            
+            response.put("user", authenticatedUser);
+            response.put("token", token);
+            
+            return ResponseEntity.ok(response);
+        } else {
+            return ResponseEntity.status(401).body("Invalid email or password");
+        }
+    }
+
+    @GetMapping
+    public List<User> getAllUsers() {
+        return userService.getAllUsers();
+    }
+}

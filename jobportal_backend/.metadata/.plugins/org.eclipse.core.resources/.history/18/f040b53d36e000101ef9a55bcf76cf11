@@ -1,0 +1,67 @@
+package com.example.jobportal.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
+
+import java.util.Arrays;
+
+@Configuration
+@EnableWebSecurity
+public class WebSecurityConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            // 1. Disable CSRF to allow POST, PUT, and DELETE requests from React
+            .csrf(csrf -> csrf.disable())
+            
+            // 2. Enable CORS so your React app (Port 3000) can talk to Spring (Port 8081)
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            
+            // 3. Set session management to STATELESS (standard for REST APIs)
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            
+            // 4. Set Request Permissions
+            .authorizeHttpRequests(auth -> auth
+                // Allow anyone to Register or Login
+                .requestMatchers("/api/users/**").permitAll()
+                
+                // Allow anyone to view, post, search, and delete jobs (Essential for your AdminPanel)
+                .requestMatchers("/api/jobs/**").permitAll()
+                
+                // For any other endpoints, require authentication
+                .anyRequest().authenticated()
+            );
+        
+        return http.build();
+    }
+
+    // CORS Configuration to handle cross-origin requests from React
+    @Bean
+    public UrlBasedCorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowCredentials(true);
+        config.setAllowedOrigins(Arrays.asList("http://localhost:3000")); // Your React URL
+        config.setAllowedHeaders(Arrays.asList("Origin", "Content-Type", "Accept", "Authorization"));
+        config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
+    }
+}

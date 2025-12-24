@@ -1,0 +1,55 @@
+package com.example.jobportal.service;
+
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    public User saveUser(User user) throws Exception {
+        // 1. Log for debugging
+        System.out.println("Registering user: " + user.getEmail());
+
+        // 2. Normalize email (VERY IMPORTANT for credential consistency)
+        String cleanEmail = user.getEmail().trim().toLowerCase();
+        
+        // 3. Check for existence using the repository method
+        User existingUser = userRepository.findByEmail(cleanEmail);
+        if (existingUser != null) {
+            throw new Exception("Registration failed: Email is already in use.");
+        }
+
+        // 4. Set default values and formatting
+        user.setEmail(cleanEmail);
+        user.setRole(user.getRole() == null ? "JOB_SEEKER" : user.getRole().toUpperCase());
+        
+        return userRepository.save(user);
+    }
+
+    public User login(String email, String password) {
+        // 1. Normalize the login email so it matches the database storage format
+        String cleanEmail = email.trim().toLowerCase();
+        
+        // 2. Fetch the user
+        User user = userRepository.findByEmail(cleanEmail);
+        
+        // 3. Strict credential check
+        if (user != null && user.getPassword().equals(password)) {
+            // Password matches - login successful
+            return user;
+        }
+        
+        // Either user not found or password incorrect
+        return null;
+    }
+
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+}

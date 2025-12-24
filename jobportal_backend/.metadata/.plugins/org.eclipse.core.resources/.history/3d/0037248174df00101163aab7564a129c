@@ -1,0 +1,64 @@
+package com.example.jobportal.controller;
+
+import com.example.jobportal.entity.User;
+import com.example.jobportal.service.UserService;
+import com.example.jobportal.security.JwtUtil; // 1. Import JwtUtil
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/users")
+@CrossOrigin(origins = "*") // 2. Updated to * for easier development access
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private JwtUtil jwtUtil; // 3. Inject the JwtUtil
+
+    // REGISTER: Stays mostly the same, but now secure for credentials
+    @PostMapping("/register")
+    public ResponseEntity<?> registerUser(@Valid @RequestBody User user) {
+        try {
+            User savedUser = userService.saveUser(user);
+            return ResponseEntity.ok(savedUser);
+        } catch (Exception e) {
+            // Returns 400 Bad Request with the custom error from UserService
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    // LOGIN: Updated to return JWT Token
+    @PostMapping("/login")
+    public ResponseEntity<?> loginUser(@RequestBody User user) {
+        // userService.login performs the email normalization and password check
+        User authenticatedUser = userService.login(user.getEmail(), user.getPassword());
+        
+        if (authenticatedUser != null) {
+            // 4. Generate the JWT token using the utility class
+            String token = jwtUtil.generateToken(authenticatedUser.getEmail(), authenticatedUser.getRole());
+            
+            // 5. Create a response map to send both user details and the token
+            Map<String, Object> response = new HashMap<>();
+            response.put("user", authenticatedUser);
+            response.put("token", token);
+            
+            return ResponseEntity.ok(response);
+        } else {
+            // 6. Triggers the .catch() block in React with a 401 error
+            return ResponseEntity.status(401).body("Invalid email or password");
+        }
+    }
+
+    @GetMapping
+    public List<User> getAllUsers() {
+        return userService.getAllUsers();
+    }
+}

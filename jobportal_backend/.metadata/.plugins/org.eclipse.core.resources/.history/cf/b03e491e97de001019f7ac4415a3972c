@@ -1,0 +1,22 @@
+package com.example.jobportal.controller;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import com.example.jobportal.entity.User;
+import com.example.jobportal.service.UserService;
+
+@RestController
+@RequestMapping("/api/users") // CHANGED: Now this is different from /api/auth
+@CrossOrigin(origins = "http://localhost:3000")
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    // Admin can use this to see everyone registered
+    @GetMapping
+    public List<User> getAllUsers() {
+        return userService.getAllUsers();
+    }
+}

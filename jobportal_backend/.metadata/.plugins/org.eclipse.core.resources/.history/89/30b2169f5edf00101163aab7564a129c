@@ -1,0 +1,58 @@
+@RestController
+@RequestMapping("/api/applications")
+@CrossOrigin(origins = "http://localhost:3000")
+public class ApplicationController {
+
+    @Autowired private ApplicationRepository applicationRepository;
+    @Autowired private JobRepository jobRepository;
+    @Autowired private UserRepository userRepository;
+
+    @GetMapping
+    public List<Application> getAllApplications() {
+        return applicationRepository.findAll();
+    }
+
+    @PostMapping("/apply")
+    public ResponseEntity<?> applyForJob(@RequestBody Map<String, Object> payload) {
+        // Use Object and convert to handle mixed types (Long and String)
+        Long jobId = Long.valueOf(payload.get("jobId").toString());
+        Long userId = Long.valueOf(payload.get("jobSeekerId").toString());
+        
+        // NEW: Get the seeker's skills from the request
+        String seekerSkills = (String) payload.get("seekerSkills");
+
+        if (applicationRepository.findByJobIdAndJobSeekerId(jobId, userId).isPresent()) {
+            return ResponseEntity.badRequest().body("Already applied for this job.");
+        }
+
+        Job job = jobRepository.findById(jobId).orElse(null);
+        User user = userRepository.findById(userId).orElse(null);
+
+        if (job == null || user == null) {
+            return ResponseEntity.status(404).body("Job or User not found.");
+        }
+
+        Application application = new Application();
+        application.setJob(job);
+        application.setJobSeeker(user);
+        
+        // NEW: Save the skills into the application record
+        application.setSeekerSkills(seekerSkills); 
+        
+        application.setStatus("PENDING");
+
+        applicationRepository.save(application);
+        return ResponseEntity.ok("Application submitted successfully!");
+    }
+
+    @PutMapping("/{id}/status")
+    public ResponseEntity<?> updateStatus(@PathVariable Long id, @RequestBody Map<String, String> payload) {
+        Application app = applicationRepository.findById(id).orElse(null);
+        if (app != null) {
+            app.setStatus(payload.get("status")); 
+            applicationRepository.save(app);
+            return ResponseEntity.ok(app);
+        }
+        return ResponseEntity.notFound().build();
+    }
+}

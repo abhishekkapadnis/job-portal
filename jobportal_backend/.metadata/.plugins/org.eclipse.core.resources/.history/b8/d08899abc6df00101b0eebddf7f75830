@@ -1,0 +1,41 @@
+# ==============================================================
+# SERVER CONFIGURATION
+# ==============================================================
+# Ensure this matches your React axios base URL (e.g., http://localhost:8081/api)
+server.port=8081
+spring.application.name=jobportal
+
+# ==============================================================
+# DATABASE CONFIGURATION (MySQL)
+# ==============================================================
+# createDatabaseIfNotExist=true automatically creates the 'job_portal' schema
+spring.datasource.url=jdbc:mysql://localhost:3306/job_portal?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# ==============================================================
+# JPA / HIBERNATE CONFIGURATION
+# ==============================================================
+# Use 'update' to preserve data. 
+# NOTE: If you change entity fields, use 'create' once to reset the database.
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+
+# ==============================================================
+# ERROR HANDLING (Crucial for React Integration)
+# ==============================================================
+# These ensure that when a login fails or registration is a duplicate, 
+# the specific error string is sent to React instead of a generic 500 error.
+server.error.include-message=always
+server.error.include-binding-errors=always
+server.error.include-stacktrace=never
+server.shutdown=graceful
+spring.lifecycle.timeout-per-shutdown-phase=10s
+
+# ==============================================================
+# LOGGING (Optional - helps debug JWT issues)
+# ==============================================================
+logging.level.org.hibernate.SQL=DEBUG
+logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE

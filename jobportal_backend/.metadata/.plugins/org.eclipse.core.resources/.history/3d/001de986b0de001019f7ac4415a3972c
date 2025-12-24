@@ -1,0 +1,35 @@
+// src/main/java/com/example/jobportal/controller/JobController.java
+@RestController
+@RequestMapping("/api/jobs")
+@CrossOrigin(origins = "http://localhost:3000")
+public class JobController {
+
+    private final JobService jobService;
+
+    // Constructor injection is better than @Autowired
+    public JobController(JobService jobService) {
+        this.jobService = jobService;
+    }
+
+    @GetMapping
+    public List<Job> getAllJobs() {
+        return jobService.getAllJobs();
+    }
+
+    @PostMapping
+    public ResponseEntity<Job> createJob(@RequestBody Job job) {
+        return ResponseEntity.ok(jobService.postJob(job));
+    }
+
+    @GetMapping("/search")
+    public List<Job> searchJobs(@RequestParam String title) {
+        // This calls your service which checks title, description, and skills
+        return jobService.searchJobsByTitle(title);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteJob(@PathVariable Long id) {
+        jobService.deleteJob(id);
+        return ResponseEntity.noContent().build();
+    }
+}

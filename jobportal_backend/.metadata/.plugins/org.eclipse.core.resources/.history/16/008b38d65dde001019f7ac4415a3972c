@@ -1,0 +1,38 @@
+package com.example.jobportal.controller;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.jobportal.entity.User;
+import com.example.jobportal.service.UserService;
+
+@RestController
+// Changed to /api/auth to match your React api.js (loginUser/registerUser)
+@RequestMapping("/api/auth") 
+@CrossOrigin(origins = "http://localhost:3000") // Allows React to talk to Spring
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    // This handles Register
+    @PostMapping("/register")
+    public ResponseEntity<User> registerUser(@RequestBody User user) {
+        // Changed from createUser to saveUser to match your Service
+        User savedUser = userService.saveUser(user);
+        return ResponseEntity.ok(savedUser);
+    }
+
+    // This handles Login
+    @PostMapping("/login")
+    public ResponseEntity<?> loginUser(@RequestBody User loginDetails) {
+        User user = userService.login(loginDetails.getEmail(), loginDetails.getPassword());
+        if (user != null) {
+            return ResponseEntity.ok(user);
+        } else {
+            return ResponseEntity.status(401).body("Invalid email or password");
+        }
+    }
+}

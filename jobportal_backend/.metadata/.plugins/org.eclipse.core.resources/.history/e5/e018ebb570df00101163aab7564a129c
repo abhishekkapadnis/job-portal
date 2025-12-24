@@ -1,0 +1,51 @@
+package com.example.jobportal.service;
+
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    public User saveUser(User user) throws Exception {
+        // 1. Log the attempt to your terminal so you can see what React is sending
+        System.out.println("Attempting to register: " + user.getEmail() + " as " + user.getRole());
+
+        // 2. Normalize the email to lowercase to prevent "Test@gmail" and "test@gmail" being different
+        String cleanEmail = user.getEmail().trim().toLowerCase();
+        User existingUser = userRepository.findByEmail(cleanEmail);
+        
+        if (existingUser != null) {
+            throw new Exception("Registration failed: Email is already in use.");
+        }
+
+        // 3. Ensure role is always Uppercase (ADMIN/JOB_SEEKER) to match logic elsewhere
+        if (user.getRole() == null || user.getRole().trim().isEmpty()) {
+            user.setRole("JOB_SEEKER");
+        } else {
+            user.setRole(user.getRole().toUpperCase());
+        }
+
+        // Update the email with the cleaned version before saving
+        user.setEmail(cleanEmail);
+        
+        return userRepository.save(user);
+    }
+
+    public User login(String email, String password) {
+        User user = userRepository.findByEmail(email);
+        if (user != null && user.getPassword().equals(password)) {
+            return user;
+        }
+        return null;
+    }
+
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+}

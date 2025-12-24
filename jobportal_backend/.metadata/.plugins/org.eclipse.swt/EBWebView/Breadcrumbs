@@ -1,0 +1,74 @@
+1:01:40 Memory Pressure: Moderate
+1:01:50 Memory Pressure: Moderate
+1:02:00 Memory Pressure: Moderate
+1:02:10 Memory Pressure: Moderate
+1:02:20 Memory Pressure: Moderate
+1:02:27 Microsoft.NewBrowser_Popup
+1:02:27 Microsoft.BrowserList.AddBrowser
+1:02:27 Browser5 Insert active Tab5 at 0
+1:02:27 Tab5 StartNav45 #auto_toplevel
+1:02:27 Tab5 StartNav46 #typed
+1:02:28 Tab5 FinishNav45
+1:02:28 Tab5 PageLoad
+1:02:28 Tab5 FinishNav46
+1:02:28 Tab5 PageLoad
+1:02:29 Tab5 StartNav47 #typed
+1:02:29 Tab5 FinishNav47
+1:02:29 Tab5 PageLoad
+1:02:30 Memory Pressure: Moderate
+1:02:40 Memory Pressure: Moderate
+1:02:50 Memory Pressure: Moderate
+1:03:00 Memory Pressure: Moderate
+1:03:05 Memory Pressure: None
+1:05:36 Memory Pressure: Moderate
+1:05:41 Memory Pressure: None
+1:11:06 Memory Pressure: Moderate
+1:11:11 Memory Pressure: None
+1:18:57 Memory Pressure: Moderate
+1:19:07 Memory Pressure: Moderate
+1:19:12 Memory Pressure: None
+1:24:37 Memory Pressure: Moderate
+1:24:47 Memory Pressure: Moderate
+1:24:57 Memory Pressure: Moderate
+1:25:07 Memory Pressure: Moderate
+1:25:17 Memory Pressure: Moderate
+1:25:27 Memory Pressure: Moderate
+1:25:37 Memory Pressure: Moderate
+1:25:47 Memory Pressure: Moderate
+1:25:57 Memory Pressure: Moderate
+1:26:07 Memory Pressure: Moderate
+1:26:17 Memory Pressure: Moderate
+1:26:27 Memory Pressure: Moderate
+1:26:37 Memory Pressure: Moderate
+1:26:47 Memory Pressure: Moderate
+1:26:57 Memory Pressure: Moderate
+1:27:07 Memory Pressure: Moderate
+1:27:17 Memory Pressure: Moderate
+1:27:27 Memory Pressure: Moderate
+1:27:37 Memory Pressure: Moderate
+1:27:48 Memory Pressure: None
+1:29:08 Memory Pressure: Moderate
+1:29:18 Memory Pressure: Moderate
+1:29:28 Memory Pressure: Moderate
+1:29:38 Memory Pressure: Moderate
+1:29:48 Memory Pressure: None
+1:29:58 Memory Pressure: Moderate
+1:30:03 Memory Pressure: None
+1:30:08 Memory Pressure: Moderate
+1:30:18 Memory Pressure: Moderate
+1:30:28 Memory Pressure: Moderate
+1:30:38 Memory Pressure: Moderate
+1:30:48 Memory Pressure: Moderate
+1:30:53 Memory Pressure: None
+1:31:23 Memory Pressure: Moderate
+1:31:33 Memory Pressure: Moderate
+1:31:43 Memory Pressure: Moderate
+1:31:53 Memory Pressure: Moderate
+1:32:03 Memory Pressure: Moderate
+1:32:13 Memory Pressure: Moderate
+1:32:23 Memory Pressure: Moderate
+1:32:33 Memory Pressure: Moderate
+1:32:38 Memory Pressure: None
+1:33:03 Memory Pressure: Moderate
+1:33:13 Memory Pressure: None
+1:36:41 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp

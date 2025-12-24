@@ -1,0 +1,74 @@
+package com.example.jobportal.controller;
+
+import com.example.jobportal.entity.Application;
+import com.example.jobportal.entity.Job;
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.ApplicationRepository;
+import com.example.jobportal.repository.JobRepository;
+import com.example.jobportal.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/applications")
+@CrossOrigin(origins = "http://localhost:3000")
+public class ApplicationController {
+
+    @Autowired private ApplicationRepository applicationRepository;
+    @Autowired private JobRepository jobRepository;
+    @Autowired private UserRepository userRepository;
+
+    @GetMapping
+    public List<Application> getAllApplications() {
+        // This returns the full list including Job and User details for the Admin
+        return applicationRepository.findAll();
+    }
+
+    @PostMapping("/apply")
+    public ResponseEntity<?> applyForJob(@RequestBody Map<String, Object> payload) {
+        try {
+            Long jobId = Long.valueOf(payload.get("jobId").toString());
+            Long userId = Long.valueOf(payload.get("jobSeekerId").toString());
+            String seekerSkills = (String) payload.get("seekerSkills");
+
+            // 1. Prevent Duplicates
+            if (applicationRepository.findByJobIdAndJobSeekerId(jobId, userId).isPresent()) {
+                return ResponseEntity.badRequest().body("You have already applied for this job.");
+            }
+
+            // 2. Fetch Entities
+            Job job = jobRepository.findById(jobId).orElse(null);
+            User user = userRepository.findById(userId).orElse(null);
+
+            if (job == null || user == null) {
+                return ResponseEntity.status(404).body("Job or User not found.");
+            }
+
+            // 3. Create and Save
+            Application application = new Application();
+            application.setJob(job);
+            application.setJobSeeker(user);
+            application.setSeekerSkills(seekerSkills);
+            application.setStatus("PENDING");
+
+            applicationRepository.save(application);
+            return ResponseEntity.ok("Application successful!");
+
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Error: " + e.getMessage());
+        }
+    }
+
+    @PutMapping("/{id}/status")
+    public ResponseEntity<?> updateStatus(@PathVariable Long id, @RequestBody Map<String, String> payload) {
+        return applicationRepository.findById(id).map(app -> {
+            app.setStatus(payload.get("status"));
+            applicationRepository.save(app);
+            return ResponseEntity.ok(app);
+        }).orElse(ResponseEntity.notFound().build());
+    }
+}

@@ -1,0 +1,73 @@
+package com.example.jobportal.service;
+
+import com.example.jobportal.entity.Application;
+import com.example.jobportal.entity.Job;
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.ApplicationRepository;
+import com.example.jobportal.repository.JobRepository;
+import com.example.jobportal.repository.UserRepository;
+import org.springframework.stereotype.Service;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+
+@Service
+public class ApplicationService {
+    private final ApplicationRepository applicationRepository;
+    private final JobRepository jobRepository;
+    private final UserRepository userRepository;
+
+    public ApplicationService(ApplicationRepository applicationRepository, JobRepository jobRepository, UserRepository userRepository) {
+        this.applicationRepository = applicationRepository;
+        this.jobRepository = jobRepository;
+        this.userRepository = userRepository;
+    }
+
+    // UPDATED: Now accepts payload with resume data and checks for duplicates
+    public Application createApplication(Map<String, Object> payload) {
+        Long jobId = Long.valueOf(payload.get("jobId").toString());
+        Long userId = Long.valueOf(payload.get("jobSeekerId").toString());
+
+        // 1. Check if application already exists (Duplicate Prevention)
+        if (applicationRepository.findByJobIdAndJobSeekerId(jobId, userId).isPresent()) {
+            throw new RuntimeException("You have already applied for this job!");
+        }
+
+        // 2. Fetch actual objects
+        Job job = jobRepository.findById(jobId)
+                .orElseThrow(() -> new RuntimeException("Job not found"));
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // 3. Create and populate application
+        Application app = new Application();
+        app.setJob(job);
+        app.setJobSeeker(user);
+        app.setStatus("PENDING");
+        app.setAppliedAt(LocalDateTime.now());
+        
+        // 4. Set the new resume fields from the React payload
+        app.setSeekerSkills((String) payload.get("seekerSkills"));
+        app.setEducation((String) payload.get("education"));
+        app.setExperience((String) payload.get("experience"));
+
+        return applicationRepository.save(app);
+    }
+
+    public List<Application> getAllApplications() {
+        return applicationRepository.findAll();
+    }
+
+    // UPDATED: Now handles feedback for the AdminPanel
+    public Application updateApplicationStatus(Long id, Map<String, String> request) {
+        Application app = applicationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Application not found"));
+        
+        app.setStatus(request.get("status"));
+        if(request.containsKey("feedback")) {
+            app.setFeedback(request.get("feedback"));
+        }
+        
+        return applicationRepository.save(app);
+    }
+}

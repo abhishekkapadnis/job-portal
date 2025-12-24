@@ -1,0 +1,17 @@
+package com.example.jobportal.repository;
+
+import com.example.jobportal.entity.Job;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface JobRepository extends JpaRepository<Job, Long> {
+	// Search by Job Title (Ignore case sensitivity)
+    List<Job> findByTitleContainingIgnoreCase(String title);
+
+    // Filter by Salary (Find jobs offering more than X)
+    List<Job> findBySalaryGreaterThan(String salary);
+}

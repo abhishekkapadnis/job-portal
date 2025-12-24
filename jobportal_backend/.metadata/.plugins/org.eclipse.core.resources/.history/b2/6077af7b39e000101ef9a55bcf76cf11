@@ -1,0 +1,45 @@
+package com.example.jobportal.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+public class WebSecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            // 1. Disable CSRF (Stateless APIs don't need it)
+            .csrf(csrf -> csrf.disable())
+            
+            // 2. Enable CORS so React can talk to Spring
+            .cors(cors -> cors.configurationSource(request -> {
+                var opt = new CorsConfiguration();
+                opt.setAllowedOrigins(List.of("http://localhost:3000"));
+                opt.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                opt.setAllowedHeaders(List.of("*"));
+                opt.setAllowCredentials(true);
+                return opt;
+            }))
+
+            // 3. Set Session to Stateless (No JSESSIONID cookies)
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
+            // 4. Define Permissions
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/users/**").permitAll() // Login/Register are public
+                .requestMatchers("/api/jobs/**").permitAll()  // Let anyone see jobs for now
+                .requestMatchers("/api/applications/**").permitAll() // Change to authenticated() later
+                .anyRequest().authenticated()
+            );
+
+        return http.build();
+    }
+}

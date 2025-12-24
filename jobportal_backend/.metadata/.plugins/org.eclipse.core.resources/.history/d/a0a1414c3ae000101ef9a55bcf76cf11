@@ -1,0 +1,45 @@
+package com.example.jobportal.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+public class WebSecurityConfig {
+
+    // THIS METHOD FIXES THE "PasswordEncoder not found" CRASH
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(csrf -> csrf.disable()) // Required for stateless APIs
+            .cors(cors -> cors.configurationSource(request -> {
+                var opt = new CorsConfiguration();
+                opt.setAllowedOrigins(List.of("http://localhost:3000"));
+                opt.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                opt.setAllowedHeaders(List.of("*"));
+                opt.setAllowCredentials(true);
+                return opt;
+            }))
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -> auth
+                // This line permits all /api/ requests so your 403 errors go away
+                .requestMatchers("/api/**").permitAll() 
+                .anyRequest().authenticated()
+            );
+        
+        return http.build();
+    }
+}

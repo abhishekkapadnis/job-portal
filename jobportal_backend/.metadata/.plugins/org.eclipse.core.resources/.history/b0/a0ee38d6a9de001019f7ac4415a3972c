@@ -1,0 +1,69 @@
+package com.example.jobportal.controller;
+
+import com.example.jobportal.entity.Application;
+import com.example.jobportal.entity.Job;
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.ApplicationRepository;
+import com.example.jobportal.repository.JobRepository;
+import com.example.jobportal.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/applications")
+@CrossOrigin(origins = "http://localhost:3000")
+public class ApplicationController {
+
+    @Autowired private ApplicationRepository applicationRepository;
+    @Autowired private JobRepository jobRepository;
+    @Autowired private UserRepository userRepository;
+
+    // 1. GET ALL (Used by Admin to see all, and Seeker to see status)
+    @GetMapping
+    public List<Application> getAllApplications() {
+        return applicationRepository.findAll();
+    }
+
+    // 2. APPLY (Used by Job Seeker)
+    @PostMapping("/apply")
+    public ResponseEntity<?> applyForJob(@RequestBody Map<String, Long> payload) {
+        Long jobId = payload.get("jobId");
+        Long userId = payload.get("jobSeekerId");
+
+        // Prevent duplicate applications
+        if (applicationRepository.findByJobIdAndJobSeekerId(jobId, userId).isPresent()) {
+            return ResponseEntity.badRequest().body("Already applied for this job.");
+        }
+
+        Job job = jobRepository.findById(jobId).orElse(null);
+        User user = userRepository.findById(userId).orElse(null);
+
+        if (job == null || user == null) {
+            return ResponseEntity.status(404).body("Job or User not found.");
+        }
+
+        Application application = new Application();
+        application.setJob(job);
+        application.setJobSeeker(user);
+        application.setStatus("PENDING"); // Ensure initial status is set
+
+        applicationRepository.save(application);
+        return ResponseEntity.ok("Application submitted successfully!");
+    }
+
+    // 3. UPDATE STATUS (Used by Admin to Accept/Reject)
+    @PutMapping("/{id}/status")
+    public ResponseEntity<?> updateStatus(@PathVariable Long id, @RequestBody Map<String, String> payload) {
+        Application app = applicationRepository.findById(id).orElse(null);
+        if (app != null) {
+            app.setStatus(payload.get("status")); // e.g., "ACCEPTED" or "REJECTED"
+            applicationRepository.save(app);
+            return ResponseEntity.ok(app);
+        }
+        return ResponseEntity.notFound().build();
+    }
+}

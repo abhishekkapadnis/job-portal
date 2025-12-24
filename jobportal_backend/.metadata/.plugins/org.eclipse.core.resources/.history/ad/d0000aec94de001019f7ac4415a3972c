@@ -1,0 +1,62 @@
+package com.example.jobportal.service;
+
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    /**
+     * Saves a user to the database.
+     * This method is used by AuthController for Registration.
+     */
+    public User saveUser(User user) {
+        // Log to console to verify what the Frontend is sending
+        System.out.println("Processing registration for: " + user.getEmail());
+        System.out.println("Role received from Frontend: " + user.getRole());
+
+        // CRITICAL: Only set a default if the role is actually null or empty.
+        // This ensures 'ADMIN' is not overwritten by 'JOB_SEEKER'.
+        if (user.getRole() == null || user.getRole().trim().isEmpty()) {
+            user.setRole("JOB_SEEKER");
+        }
+
+        return userRepository.save(user);
+    }
+
+    /**
+     * Authenticates a user.
+     * This method is used by AuthController for Login.
+     */
+    public User login(String email, String password) {
+        User user = userRepository.findByEmail(email);
+        
+        // Basic password check (In a production app, use BCrypt for encoding)
+        if (user != null && user.getPassword().equals(password)) {
+            return user;
+        }
+        return null;
+    }
+
+    /**
+     * Returns all registered users.
+     * This method is used by UserController.
+     */
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+
+    /**
+     * Find a user by their ID.
+     */
+    public User getUserById(Long id) {
+        return userRepository.findById(id).orElse(null);
+    }
+}

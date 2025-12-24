@@ -1,0 +1,5 @@
+package com.example.jobportalsecurity;
+
+public class JwtUtil {
+
+}

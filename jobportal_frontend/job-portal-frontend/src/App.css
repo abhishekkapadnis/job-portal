@@ -1,0 +1,418 @@
+/* --- THEME & RESET --- */
+:root {
+  --primary: #0a66c2;
+  --primary-hover: #004182;
+  --bg-app: #f3f2ef;
+  --white: #ffffff;
+  --text-main: #1b1b1b;
+  --text-muted: #666666;
+  --border: #e0e0e0;
+  --success: #057642;
+  --danger: #cc1016;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-app);
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* --- PROFESSIONAL HEADER (UPPER PART) --- */
+.header-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0 2rem;
+}
+
+.header-content {
+  width: 100%;
+  max-width: 1128px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo { 
+  color: var(--primary); 
+  font-size: 1.6rem; 
+  font-weight: 800; 
+  letter-spacing: -0.5px; 
+}
+
+.user-nav { 
+  display: flex; 
+  align-items: center; 
+  gap: 24px; 
+}
+
+.user-info-block { 
+  text-align: right; 
+  border-right: 1px solid var(--border); 
+  padding-right: 20px; 
+}
+
+.u-name { 
+  display: block; 
+  font-weight: 700; 
+  font-size: 0.95rem; 
+  color: var(--text-main); 
+}
+
+.u-role { 
+  font-size: 0.7rem; 
+  color: var(--text-muted); 
+  text-transform: uppercase; 
+  font-weight: 600; 
+  letter-spacing: 0.5px; 
+}
+
+.btn-logout-pill {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-logout-pill:hover { 
+  background: #f8f9fa; 
+  border-color: #999; 
+}
+
+/* --- COMPACT CONTENT LAYOUT (LOWER PART) --- */
+.container { 
+  max-width: 1128px; 
+  margin: 0 auto; 
+  padding: 20px; 
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+}
+
+.card { 
+  background: var(--white); 
+  border-radius: 8px; 
+  padding: 20px; 
+  border: 1px solid var(--border); 
+}
+
+/* --- COMPACT TABLES (RESTORED STYLE) --- */
+.admin-table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin-top: 10px; 
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid #eee;
+}
+
+.ranking-row td {
+  padding: 12px 10px; 
+  border-bottom: 1px solid #f3f2ef;
+  vertical-align: middle;
+}
+
+.applicant-name { 
+  font-size: 1rem; 
+  font-weight: 700; 
+  color: var(--text-main); 
+  display: block; 
+}
+
+.skill-box { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 4px; 
+  margin-top: 5px;
+}
+
+.skill-pill {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  color: #4b5563;
+}
+
+.skill-pill.match { 
+  background: #e7f4ec; 
+  color: var(--success); 
+  border-color: var(--success); 
+}
+
+.match-text { 
+  font-size: 1rem; 
+  font-weight: 800; 
+  color: var(--success); 
+}
+
+.status-badge { 
+  padding: 3px 10px; 
+  border-radius: 4px; 
+  font-size: 0.7rem; 
+  font-weight: 700; 
+  text-decoration: none;
+  display: inline-block;
+}
+
+.status-badge.accepted { background: #e7f4ec; color: var(--success); }
+.status-badge.rejected { background: #fee2e2; color: var(--danger); }
+.status-badge.pending { background: #fff3e0; color: #e65100; }
+
+/* --- JOB SEEKER COMPACT CARDS --- */
+.job-card {
+  background: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left: 5px solid #ccc;
+}
+
+.job-card.match-border {
+  border-left-color: var(--success);
+}
+
+/* --- COMPACT FORMS --- */
+.form-group { margin-bottom: 15px; }
+.form-group label { 
+  display: block; 
+  font-size: 0.8rem; 
+  font-weight: 600; 
+  margin-bottom: 5px; 
+}
+
+input { 
+  width: 100%; 
+  padding: 8px 12px; 
+  border: 1px solid var(--border); 
+  border-radius: 4px; 
+  font-size: 0.9rem; 
+}
+
+.btn-submit { 
+  background: var(--primary); 
+  color: white; 
+  border: none; 
+  padding: 10px; 
+  border-radius: 4px; 
+  font-weight: 700; 
+  width: 100%; 
+  cursor: pointer; 
+}
+
+/* --- ADDED: MANAGE JOBS LIST STYLES (MATCHING YOUR THEME) --- */
+.manage-job-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f2ef;
+}
+
+.manage-job-info p {
+  margin: 0;
+}
+
+.btn-delete-small {
+  background: #fee2e2;
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-delete-small:hover {
+  background: #fecaca;
+}
+/* --- RESPONSIVE FIX --- */
+@media (max-width: 992px) {
+  .admin-grid {
+    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+  }
+}
+.profile-avatar {
+    width: 60px; height: 60px; background: white; 
+    border-radius: 50%; margin: -30px auto 10px; 
+    display: flex; align-items: center; justifyContent: center;
+    font-size: 1.5rem; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.edit-profile-btn {
+    font-size: 0.75rem; color: #0073b1; background: #e1f0f7; 
+    border: none; padding: 4px 12px; border-radius: 12px;
+    cursor: pointer; font-weight: bold; margin-top: 8px;
+}
+
+.profile-info-item {
+    font-size: 0.85rem; color: #444; line-height: 1.4;
+}
+
+.placeholder { color: #aaa; font-style: italic; }
+
+.profile-edit-fields textarea {
+    width: 100%; min-height: 60px; padding: 8px;
+    font-size: 0.8rem; border: 1px solid #ddd; border-radius: 4px;
+}
+
+.match-bar-container {
+    margin-top: 15px; border-top: 1px solid #f0f0f0; 
+    padding-top: 10px; display: flex; align-items: center; gap: 10px;
+}
+
+.match-bar {
+    flex: 1; height: 8px; background: #f3f4f6; 
+    border-radius: 4px; overflow: hidden;
+}
+
+.guidance-box {
+    background-color: #fff9e6; border: 1px dashed #ffd966;
+    padding: 12px; border-radius: 6px; margin-top: 12px;
+    font-size: 0.85rem; color: #856404;
+}
+.admin-app-card {
+    margin-bottom: 20px;
+    border-top: 4px solid #0073b1;
+}
+
+.resume-details-box {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+.resume-content-expanded {
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.resume-section {
+    margin-bottom: 10px;
+}
+
+.btn-text-only {
+    background: none;
+    border: none;
+    color: #0073b1;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.feedback-area textarea {
+    width: 100%;
+    min-height: 80px;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.template-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.template-chips button {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+    border: 1px solid #0073b1;
+    background: white;
+    color: #0073b1;
+    cursor: pointer;
+}
+
+.template-chips button:hover {
+    background: #0073b1;
+    color: white;
+}
+
+.btn-approve { background-color: #22c55e; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.btn-reject { background-color: #f43f5e; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+/* Skill Pill Base Style */
+.skill-pill {
+    padding: 3px 8px;
+    border-radius: 12px;
+    background-color: #f3f3f3;
+    color: #666;
+    border: 1px solid #ddd;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Matched Skill - Glowing Green */
+.skill-pill.match {
+    background-color: #e6f4ea;
+    color: #1e7e34;
+    border: 1px solid #34a853;
+    box-shadow: 0 0 5px rgba(52, 168, 83, 0.2);
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-badge.accepted { background: #e6f4ea; color: #1e7e34; border: 1px solid #1e7e34; cursor: pointer; }
+.status-badge.rejected { background: #fce8e6; color: #d93025; border: 1px solid #d93025; cursor: pointer; }
+.status-badge.pending { background: #fff4e5; color: #664d03; border: 1px solid #664d03; }
+.auth-page-wrapper {
+  background-color: #f3f2ef; /* LinkedIn-style light gray background */
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e0e0e0;
+}
+
+.auth-input:focus {
+  outline: 2px solid #0073b1;
+  border-color: transparent;
+}
+
+.btn-submit:hover {
+  background-color: #004182 !important;
+  transition: background-color 0.2s ease;
+}
+
+.password-input-wrapper input {
+  box-sizing: border-box;
+}

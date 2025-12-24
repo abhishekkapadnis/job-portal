@@ -1,0 +1,24 @@
+@RestController
+@RequestMapping("/api/auth")
+@CrossOrigin(origins = "http://localhost:3000")
+public class AuthController {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @PostMapping("/register")
+    public User register(@RequestBody User user) {
+        user.setRole("JOB_SEEKER"); // Default role
+        return userRepository.save(user);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody User loginDetails) {
+        User user = userRepository.findByEmail(loginDetails.getEmail());
+        if (user != null && user.getPassword().equals(loginDetails.getPassword())) {
+            // In a real app, you'd return a JWT token here
+            return ResponseEntity.ok(user); 
+        }
+        return ResponseEntity.status(401).body("Invalid Credentials");
+    }
+}

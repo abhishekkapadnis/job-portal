@@ -1,0 +1,47 @@
+package com.example.jobportal.service;
+
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    public User saveUser(User user) throws Exception {
+        if (userRepository.findByEmail(user.getEmail()).isPresent()) {
+            throw new Exception("Email is already registered!");
+        }
+        // Encrypt password for JWT security
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        return userRepository.save(user);
+    }
+
+    public User login(String email, String password) {
+        // FIX: Handling the Optional wrapper correctly
+        Optional<User> userOpt = userRepository.findByEmail(email);
+
+        if (userOpt.isPresent()) {
+            User user = userOpt.get();
+            // Use matches() to compare plain text from frontend with hashed DB password
+            if (passwordEncoder.matches(password, user.getPassword())) {
+                return user;
+            }
+        }
+        return null; 
+    }
+
+    // FIX: Added this method so UserController stops showing errors
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+}

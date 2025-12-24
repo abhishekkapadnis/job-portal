@@ -1,0 +1,11 @@
+package com.example.jobportal.repository;
+
+import com.example.jobportal.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+    // This allows us to find a user in the database using their email string
+    User findByEmail(String email);
+}

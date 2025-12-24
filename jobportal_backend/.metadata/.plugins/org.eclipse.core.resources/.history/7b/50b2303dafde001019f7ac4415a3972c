@@ -1,0 +1,52 @@
+package com.example.jobportal.controller;
+
+import com.example.jobportal.entity.Job;
+import com.example.jobportal.repository.JobRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/jobs")
+// Ensure this matches your React Port (3000)
+@CrossOrigin(origins = "http://localhost:3000")
+public class JobController {
+
+    @Autowired
+    private JobRepository jobRepository;
+
+    // 1. GET ALL JOBS
+    @GetMapping
+    public List<Job> getAllJobs() {
+        return jobRepository.findAll();
+    }
+
+    // 2. SEARCH JOBS BY TITLE
+    @GetMapping("/search")
+    public List<Job> searchJobs(@RequestParam String title) {
+        return jobRepository.findByTitleContainingIgnoreCase(title);
+    }
+
+    // 3. CREATE NEW JOB (Used by Admin Panel)
+    @PostMapping
+    public ResponseEntity<Job> createJob(@RequestBody Job job) {
+        try {
+            Job savedJob = jobRepository.save(job);
+            return ResponseEntity.ok(savedJob);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+
+    // 4. DELETE JOB (Optional - useful for Admin management)
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteJob(@PathVariable Long id) {
+        if (jobRepository.existsById(id)) {
+            jobRepository.deleteById(id);
+            return ResponseEntity.ok("Job deleted successfully");
+        }
+        return ResponseEntity.notFound().build();
+    }
+}

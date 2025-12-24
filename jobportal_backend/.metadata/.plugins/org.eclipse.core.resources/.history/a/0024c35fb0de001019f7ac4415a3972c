@@ -1,0 +1,38 @@
+package com.example.jobportal.controller;
+
+import com.example.jobportal.entity.Job;
+import com.example.jobportal.repository.JobRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/jobs")
+@CrossOrigin(origins = "http://localhost:3000") // Allow React to connect
+public class JobController {
+
+    @Autowired 
+    private JobRepository jobRepository;
+
+    // Get all jobs
+    @GetMapping
+    public List<Job> getAllJobs() {
+        return jobRepository.findAll();
+    }
+
+    // Post a new job (The one the Admin uses)
+    @PostMapping
+    public ResponseEntity<Job> createJob(@RequestBody Job job) {
+        Job savedJob = jobRepository.save(job);
+        return ResponseEntity.ok(savedJob);
+    }
+
+    // Search jobs by title
+    @GetMapping("/search")
+    public List<Job> searchJobs(@RequestParam String title) {
+        // This requires findByTitleContainingIgnoreCase in JobRepository.java
+        return jobRepository.findByTitleContainingIgnoreCase(title);
+    }
+}

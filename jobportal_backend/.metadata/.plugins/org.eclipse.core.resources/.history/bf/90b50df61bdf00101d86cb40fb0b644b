@@ -1,0 +1,44 @@
+package com.example.jobportal.controller;
+
+import com.example.jobportal.entity.Job;
+import com.example.jobportal.service.JobService; // 1. Ensure this import exists
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List; // 2. Ensure this import exists
+
+@RestController
+@RequestMapping("/api/jobs")
+@CrossOrigin(origins = "http://localhost:3000")
+public class JobController {
+
+    private final JobService jobService;
+
+    // Constructor injection
+    public JobController(JobService jobService) {
+        this.jobService = jobService;
+    }
+
+    @GetMapping
+    public List<Job> getAllJobs() {
+        return jobService.getAllJobs();
+    }
+
+    @PostMapping
+    public ResponseEntity<Job> createJob(@RequestBody Job job) {
+        return ResponseEntity.ok(jobService.postJob(job));
+    }
+
+    @GetMapping("/search")
+    public List<Job> searchJobs(@RequestParam String title) {
+        // 3. This must match the method name in JobService.java exactly
+        return jobService.searchJobsByTitle(title);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteJob(@PathVariable Long id) {
+        jobService.deleteJob(id);
+        // 4. .noContent() returns a 204 status which is standard for Delete
+        return ResponseEntity.noContent().build();
+    }
+}

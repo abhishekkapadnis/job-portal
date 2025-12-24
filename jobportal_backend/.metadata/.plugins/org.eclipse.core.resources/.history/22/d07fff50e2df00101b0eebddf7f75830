@@ -1,0 +1,51 @@
+package com.example.jobportal.service;
+
+import com.example.jobportal.entity.Application;
+import com.example.jobportal.entity.Job;
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.ApplicationRepository;
+import com.example.jobportal.repository.JobRepository;
+import com.example.jobportal.repository.UserRepository;
+import org.springframework.stereotype.Service;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class ApplicationService {
+    private final ApplicationRepository applicationRepository;
+    private final JobRepository jobRepository;
+    private final UserRepository userRepository;
+
+    public ApplicationService(ApplicationRepository applicationRepository, JobRepository jobRepository, UserRepository userRepository) {
+        this.applicationRepository = applicationRepository;
+        this.jobRepository = jobRepository;
+        this.userRepository = userRepository;
+    }
+
+    public Application createApplication(Long jobId, Long userId) {
+        // Fetch actual objects from DB to avoid NULL foreign keys
+        Job job = jobRepository.findById(jobId)
+                .orElseThrow(() -> new RuntimeException("Job not found"));
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Application app = new Application();
+        app.setJob(job);
+        app.setJobSeeker(user);
+        app.setStatus("PENDING");
+        app.setAppliedAt(LocalDateTime.now());
+
+        return applicationRepository.save(app);
+    }
+
+    public List<Application> getAllApplications() {
+        return applicationRepository.findAll();
+    }
+
+    public Application updateApplicationStatus(Long id, String status) {
+        Application app = applicationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Application not found"));
+        app.setStatus(status);
+        return applicationRepository.save(app);
+    }
+}

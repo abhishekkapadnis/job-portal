@@ -1,0 +1,27 @@
+package com.example.jobportal.service;
+
+import java.util.List;
+import org.springframework.stereotype.Service;
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.UserRepository;
+
+@Service // 1. Don't forget this annotation!
+public class UserService {
+
+    // 2. Inject the Repository
+    private final UserRepository userRepository;
+
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    public User createUser(User user) {
+        // 3. Use the repository to save the user to MySQL
+        return userRepository.save(user);
+    }
+
+    public List<User> getAllUsers() {
+        // 4. Use the repository to fetch all users from MySQL
+        return userRepository.findAll();
+    }
+}

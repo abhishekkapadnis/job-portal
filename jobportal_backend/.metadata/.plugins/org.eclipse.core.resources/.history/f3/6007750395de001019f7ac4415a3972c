@@ -1,0 +1,40 @@
+package com.example.jobportal.controller;
+
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import com.example.jobportal.entity.User;
+import com.example.jobportal.service.UserService;
+
+@RestController
+@RequestMapping("/api/auth")
+@CrossOrigin(origins = "http://localhost:3000")
+public class AuthController {
+
+    @Autowired
+    private UserService userService;
+
+    // 1. REGISTRATION with Validation
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@Valid @RequestBody User user) {
+        try {
+            User savedUser = userService.saveUser(user);
+            return ResponseEntity.ok(savedUser);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Registration failed: " + e.getMessage());
+        }
+    }
+
+    // 2. LOGIN (Authentication)
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody User loginDetails) {
+        User user = userService.login(loginDetails.getEmail(), loginDetails.getPassword());
+        if (user != null) {
+            // Returning the user object so React knows the ROLE (ADMIN or JOB_SEEKER)
+            return ResponseEntity.ok(user);
+        } else {
+            return ResponseEntity.status(401).body("Invalid email or password");
+        }
+    }
+}

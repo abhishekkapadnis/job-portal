@@ -1,0 +1,46 @@
+package com.example.jobportal.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@Entity
+@Table(name = "applications")
+public class Application {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "job_id")
+    @JsonIgnoreProperties({"applications", "employer"})
+    private Job job;
+
+    @ManyToOne
+    @JoinColumn(name = "job_seeker_id")
+    @JsonIgnoreProperties("applications")
+    private User jobSeeker;
+
+    // Set a default status so it's not null in the database
+    private String status = "PENDING"; 
+
+    private LocalDateTime appliedAt = LocalDateTime.now();
+
+    // FIXED: Now properly updates the field
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public Job getJob() { return job; }
+    public void setJob(Job job) { this.job = job; }
+    public User getJobSeeker() { return jobSeeker; }
+    public void setJobSeeker(User jobSeeker) { this.jobSeeker = jobSeeker; }
+    public LocalDateTime getAppliedAt() { return appliedAt; }
+    public void setAppliedAt(LocalDateTime appliedAt) { this.appliedAt = appliedAt; }
+}

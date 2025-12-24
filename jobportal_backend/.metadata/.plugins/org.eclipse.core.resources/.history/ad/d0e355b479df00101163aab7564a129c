@@ -1,0 +1,36 @@
+package com.yourname.jobportal.security;
+
+import com.yourname.jobportal.models.User;
+import com.yourname.jobportal.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import java.util.Collections;
+
+@Service
+public class MyUserDetailsService implements UserDetailsService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        // Find user by email (from your UserRepository)
+        User user = userRepository.findByEmail(email);
+        
+        if (user == null) {
+            throw new UsernameNotFoundException("User not found with email: " + email);
+        }
+
+        // Return a Spring Security User object with the role as an Authority
+        return new org.springframework.security.core.userdetails.User(
+            user.getEmail(),
+            user.getPassword(), // This must be BCrypt encoded in the DB
+            Collections.singletonList(new SimpleGrantedAuthority(user.getRole()))
+        );
+    }
+}

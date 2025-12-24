@@ -1,0 +1,17 @@
+package com.example.jobportal.repository;
+
+import com.example.jobportal.entity.Application;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.Optional;
+
+@Repository
+public interface ApplicationRepository extends JpaRepository<Application, Long> {
+
+    /**
+     * Finds an application by the specific Job ID and User (Job Seeker) ID.
+     * This is used to check if a user has already applied for a job.
+     * * Spring Data JPA automatically generates the SQL for this based on the method name.
+     */
+    Optional<Application> findByJobIdAndJobSeekerId(Long jobId, Long jobSeekerId);
+}

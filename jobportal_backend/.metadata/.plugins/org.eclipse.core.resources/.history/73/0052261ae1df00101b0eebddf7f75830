@@ -1,0 +1,36 @@
+package com.example.jobportal.service;
+
+import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    public User saveUser(User user) throws Exception {
+        // Check if email already exists
+        if (userRepository.findByEmail(user.getEmail()) != null) {
+            throw new Exception("Email is already registered!");
+        }
+        return userRepository.save(user);
+    }
+
+    public User login(String email, String password) {
+        User user = userRepository.findByEmail(email);
+        
+        // Simple plain-text comparison (Easy for development)
+        if (user != null && user.getPassword().equals(password)) {
+            return user;
+        }
+        return null; // Login failed
+    }
+
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+}

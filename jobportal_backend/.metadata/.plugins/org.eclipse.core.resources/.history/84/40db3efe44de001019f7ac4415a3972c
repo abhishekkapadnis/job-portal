@@ -1,0 +1,46 @@
+package com.example.jobportal.controller;
+
+import com.example.jobportal.entity.Application;
+import com.example.jobportal.service.ApplicationService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/applications")
+@CrossOrigin(origins = "http://localhost:3000") // Connects React to Spring Boot
+public class ApplicationController {
+
+    private final ApplicationService applicationService;
+
+    // Constructor Injection
+    public ApplicationController(ApplicationService applicationService) {
+        this.applicationService = applicationService;
+    }
+
+    // 1. Submit a new application
+    @PostMapping("/apply")
+    public ResponseEntity<Application> applyToJob(@RequestBody Application application) {
+        Application newApplication = applicationService.applyToJob(application);
+        return ResponseEntity.ok(newApplication);
+    }
+
+    // 2. Get all applications for the Admin Panel
+    @GetMapping
+    public ResponseEntity<List<Application>> getAllApplications() {
+        List<Application> applications = applicationService.getAllApplications();
+        return ResponseEntity.ok(applications);
+    }
+
+    // 3. Update Status (Accept/Reject)
+    // URL Example: PUT http://localhost:9090/api/applications/1/status?status=ACCEPTED
+    @PutMapping("/{id}/status")
+    public ResponseEntity<Application> updateStatus(
+            @PathVariable Long id, 
+            @RequestParam String status) {
+        
+        Application updatedApp = applicationService.updateApplicationStatus(id, status);
+        return ResponseEntity.ok(updatedApp);
+    }
+}

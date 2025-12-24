@@ -1,0 +1,36 @@
+package com.example.jobportal.controller;
+
+import com.example.jobportal.entity.Job;
+import com.example.jobportal.service.JobService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/jobs")
+@CrossOrigin(origins = "http://localhost:3000")
+public class JobController {
+
+    @Autowired
+    private JobService jobService;
+
+    @GetMapping
+    public List<Job> getAllJobs() {
+        return jobService.getAllJobs();
+    }
+
+    @PostMapping
+    public Job postJob(@RequestBody Job job) {
+        return jobService.postJob(job);
+    }
+
+    @GetMapping("/search")
+    public List<Job> searchJobs(@RequestParam String title) {
+        return jobService.searchJobsByTitle(title);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteJob(@PathVariable Long id) {
+        jobService.deleteJob(id);
+    }
+}
